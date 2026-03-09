@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /src
+COPY ./src/app.py /src
+EXPOSE 8501
+RUN pip install streamlit
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.headless=true"]

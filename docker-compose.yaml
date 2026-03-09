@@ -1,0 +1,29 @@
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: src/dockerfile
+    expose:
+      - "8501"
+    networks:
+      - lb-net
+    deploy:
+      replicas: 3
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-lb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/sites-enable:/etc/nginx/conf.d
+    depends_on:
+      - app
+    networks:
+      - lb-net
+
+networks:
+  lb-net:
+    driver: bridge
